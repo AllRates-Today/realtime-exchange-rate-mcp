@@ -28,14 +28,14 @@ This README documents the npm package [`@allratestoday/mcp-server`](https://www.
 - 💱 **Live mid-market rates** — current rate for any supported ISO 4217 pair
 - 📈 **Historical series built in** — `1d` (hourly), `7d` (daily), `30d` (daily), `1y` (weekly)
 - 🧰 **Eight focused tools** — `get_exchange_rate`, `get_historical_rates`, `get_rates_authenticated`, `list_currencies`, `list_central_banks`, `get_official_rates`, `get_reference_rate`, `request_trial_key`; a small surface the model uses correctly (the hosted endpoint `https://allratestoday.com/api/mcp` lists 11: these plus `get_official_rate_history`, `compare_official_rates`, `get_publication_calendar`)
-- 🏛️ **Official rates** — the latest table from 138 central banks + 66 tax and customs authorities, keyless
+- 🏛️ **Official rates** — the latest table from 141 central banks + 68 tax and customs authorities, keyless
 - 🔌 **Works everywhere MCP does** — stdio transport, MCP SDK 1.x; Claude Code, Cursor, Claude Desktop, Windsurf, or any generic stdio host
 - 🔓 **Works with no API key** — starts in keyless mode and never exits for a missing key; keyless answers say which official table they came from and its `rate_date`
 - 🛡️ **Honest errors** — relays upstream API errors instead of guessing, and tools that need a key say how to get one
 - 🔒 **Nothing leaks** — only the request parameters and your API key ever reach allratestoday.com; never conversation context
 - 📦 **Two runtime dependencies** — `@modelcontextprotocol/sdk` and `zod`; Node.js ≥ 18
 
-With a key, `get_exchange_rate`, `get_historical_rates` and `get_rates_authenticated` return a **mid-market rate** — the right number for price display and conversion. It is not the official rate a tax authority or auditor may require; for those use `get_official_rates` (latest published table of any of 138 central banks + 66 tax and customs authorities, keyless), or see the [AllRatesToday docs](https://allratestoday.com/docs).
+With a key, `get_exchange_rate`, `get_historical_rates` and `get_rates_authenticated` return a **mid-market rate** — the right number for price display and conversion. It is not the official rate a tax authority or auditor may require; for those use `get_official_rates` (latest published table of any of 141 central banks + 68 tax and customs authorities, keyless), or see the [AllRatesToday docs](https://allratestoday.com/docs).
 
 ## 🔑 Get your API key
 
@@ -45,7 +45,7 @@ The key is **optional**. Without `ALLRATES_API_KEY` the server starts in **keyle
 |---|---|---|
 | `get_exchange_rate` | ✅ | An official central-bank rate: the ECB table first, else the central bank that issues the target or source currency (e.g. USD/GBP → Bank of England). Only pairs one bank publishes, or their inverses (flagged `derived: true`), work keyless |
 | `list_currencies` | ✅ | All 160+ supported codes |
-| `list_central_banks` | ✅ | All 138 central banks + 66 tax and customs authorities with codes and latest publication date |
+| `list_central_banks` | ✅ | All 141 central banks + 68 tax and customs authorities with codes and latest publication date |
 | `get_official_rates` | ✅ | Latest official table (or one pair); a dated table needs a paid-plan key |
 | `get_reference_rate` | ✅ | Latest Daily Reference Rate table (16:00 London); a past date needs a paid-plan key |
 | `request_trial_key` | ✅ | Self-issues a 100-call, 7-day key with no account and adopts it for the session |
@@ -293,7 +293,7 @@ Response (truncated):
 
 ### `list_central_banks`
 
-Every official source — 138 central banks plus HMRC, the US Treasury and Swiss BAZG — with the `code` that `get_official_rates` takes as `bank`. Keyless. Calls `GET /open/central-banks` (or `/v1/central-banks` with a key).
+Every official source — 141 central banks plus HMRC, the US Treasury and Swiss BAZG — with the `code` that `get_official_rates` takes as `bank`. Keyless. Calls `GET /open/central-banks` (or `/v1/central-banks` with a key).
 
 ```json
 {
@@ -443,7 +443,7 @@ Full changelog: [mcp-server README → Changelog](https://github.com/AllRates-To
 - **0.7.6** — Keyless `get_rates_authenticated` with `time` says a paid plan is needed; history documented as paid-only
 - **0.7.4** — Keyless `get_exchange_rate` falls back from the ECB table to the central bank issuing either currency (USD/GBP, GBP/JPY, USD/INR answer keyless), like the hosted endpoint; dated-table errors say a paid plan is needed
 - **0.7.0** — `get_reference_rate` (Daily Reference Rate) and `request_trial_key` (self-issued 100-call trial key)
-- **0.6.0** — Keyless `list_central_banks` and `get_official_rates` (138 central banks + 66 tax and customs authorities)
+- **0.6.0** — Keyless `list_central_banks` and `get_official_rates` (141 central banks + 68 tax and customs authorities)
 - **0.5.0** — Keyless mode: the server starts and answers without an API key instead of exiting
 - **0.3.x** — API key required for all tools; fail-fast at startup with clear instructions
 - **0.2.x** — Removed the news tool; required auth on `get_historical_rates`
