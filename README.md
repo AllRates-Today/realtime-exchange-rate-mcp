@@ -28,7 +28,7 @@ This README documents the npm package [`@allratestoday/mcp-server`](https://www.
 - 💱 **Live mid-market rates** — current rate for any supported ISO 4217 pair
 - 📈 **Historical series built in** — `1d` (hourly), `7d` (daily), `30d` (daily), `1y` (weekly)
 - 🧰 **Eight focused tools** — `get_exchange_rate`, `get_historical_rates`, `get_rates_authenticated`, `list_currencies`, `list_central_banks`, `get_official_rates`, `get_reference_rate`, `request_trial_key`; a small surface the model uses correctly (the hosted endpoint `https://allratestoday.com/api/mcp` lists 11: these plus `get_official_rate_history`, `compare_official_rates`, `get_publication_calendar`)
-- 🏛️ **Official rates** — the latest table from 141 central banks + 68 tax and customs authorities, keyless
+- 🏛️ **Official rates** — the latest table from 141 central banks + 68 [tax and customs authorities](https://allratestoday.com/tax-authority-rates-api/), keyless
 - 🔌 **Works everywhere MCP does** — stdio transport, MCP SDK 1.x; Claude Code, Cursor, Claude Desktop, Windsurf, or any generic stdio host
 - 🔓 **Works with no API key** — starts in keyless mode and never exits for a missing key; keyless answers say which official table they came from and its `rate_date`
 - 🛡️ **Honest errors** — relays upstream API errors instead of guessing, and tools that need a key say how to get one
